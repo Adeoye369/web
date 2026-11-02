@@ -1,0 +1,175 @@
+/* Base styles */
+:root {
+	color-scheme: dark;
+	font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+	font-synthesis: none;
+	text-rendering: optimizeLegibility;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+
+	--color-text: #e5e7eb;
+	--color-background: #111827;
+	--color-surface: #1f2937;
+	--color-primary: #60a5fa;
+	--color-border: #b8cef0;
+	--color-table-background: #dbeafe;
+	--color-table-stripe: #bfdbfe;
+	--color-table-head: #4b9cff;
+	--color-table-text: #111827;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	min-width: 320px;
+	scroll-behavior: smooth;
+	-webkit-text-size-adjust: 100%;
+}
+
+body {
+	min-width: 320px;
+	min-height: 100vh;
+	margin: 0;
+	color: var(--color-text);
+	background: var(--color-background);
+	line-height: 1.5;
+	
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+	display: block;
+	max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+	font: inherit;
+}
+
+button,
+[type="button"],
+[type="submit"] {
+	cursor: pointer;
+}
+
+a {
+	color: var(--color-primary);
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+table {
+	width: 80vw;
+	border-collapse: separate;
+	border-spacing: 0;
+	border: 1px solid var(--color-border);
+	background: var(--color-table-background);
+	color: var(--color-table-text);
+	border-radius: 12px;
+	overflow: hidden;
+}
+
+caption {
+	padding: 0.75rem;
+	font-weight: 600;
+	text-align: left;
+}
+
+
+/* Button Top Styling */
+
+th,
+td {
+	padding: 0.75rem 0.5rem;
+	border: 1px solid var(--color-border);
+	text-align: left;
+	vertical-align: top;
+}
+
+th {
+	background: var(--color-table-head);
+	color: white;
+	font-weight: 600;
+	/* min-width: 150px; */
+
+}
+
+td>img{
+	width: 50px;
+	border-radius: 50%;
+
+}
+td>div{
+	display: inline;
+}
+
+td:first-child , th:first-child{
+	min-width: 50px;
+	text-align: center;
+}
+
+tbody tr:nth-child(even) {
+	background: var(--color-table-stripe);
+}
+
+:focus-visible {
+	outline: 2px solid var(--color-primary);
+	outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		scroll-behavior: auto !important;
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
+}
+
+.container{
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	gap: 20px;
+	width: 90vw;
+	margin: 0 auto;
+}
+
+.add-emp{
+	align-self: flex-end;
+	margin-right: 80px;
+	font-size: 1.2rem;
+	font-weight:700;
+}
+
+.add-emp button{
+	background-color: hotpink;
+	border-radius: 5px;
+	padding: 10px;
+}
+
+.add-emp button a, 
+.add-emp button a:link{
+	text-decoration: none;
+	color: white;
+}
+
+.form-text li {
+	color: yellow;
+}

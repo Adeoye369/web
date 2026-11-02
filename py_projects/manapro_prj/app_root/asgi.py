@@ -1,5 +1,5 @@
 """
-ASGI config for root_dir project.
+ASGI config for app_root project.
 
 It exposes the ASGI callable as a module-level variable named ``application``.
 
@@ -11,6 +11,6 @@ import os
 
 from django.core.asgi import get_asgi_application
 
-os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'root_dir.settings')
+os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'app_root.settings')
 
 application = get_asgi_application()
