@@ -1,0 +1,177 @@
+from django.contrib import messages
+from django.contrib.auth import authenticate, login, logout
+from django.contrib.auth.decorators import login_required
+from django.contrib.auth.forms import UserCreationForm
+from django.db.models import Q
+from django.http import HttpRequest, HttpResponse
+from django.shortcuts import get_object_or_404, redirect, render
+
+from .forms import RoomForm
+from .models import Room, Topic, Message
+
+
+def loginUser(req) :
+    page = "login"
+    if req.user.is_authenticated: 
+        return redirect('rooms:room-home')
+
+    if req.method == 'POST':
+        # verify username & password
+        username = req.POST.get('username').lower()
+        password = req.POST.get('password')
+
+        try:
+            user = authenticate(req, username=username, password=password)
+            if user is not None:
+                login(req, user)
+                return redirect('rooms:room-home')
+        except:  # noqa: E722
+             messages.error(req, "Username or Password doesn't exist")
+
+    context = {'page': page}
+    return render(req, "rooms/login-register.html", context)
+
+
+def registerUser(req):
+    page = "register"
+    form = UserCreationForm()
+
+    try:
+        if req.method == 'POST':
+            form = UserCreationForm(req.POST)
+            if(form.is_valid):
+                user = form.save(commit=False)
+                user.username = user.username.lower()
+                user.save()
+                login(req, user)
+                return redirect('rooms:room-home')
+    except:  # noqa: E722
+        messages.error(req, "An error occurred during registration ")
+        
+    context = {'page': page, 'form': form}
+    return render(req, "rooms/login-register.html", context)
+
+
+def logoutUser(req):
+    logout(req)
+    return redirect('rooms:room-home')
+
+
+
+def roomHome(req: HttpRequest) -> HttpResponse :
+   
+    q = req.GET.get('q') if req.GET.get('q') != None else ""
+
+    room_discuss = Room.objects.filter( 
+        Q(topic__name__icontains=q) | 
+        Q(name__icontains=q) | 
+        Q(description__icontains=q)
+        )
+    
+    room_count = room_discuss.count()
+    room_msgs = Message.objects.all()
+    topics = Topic.objects.all()
+
+    context = { 
+        'room_discuss': room_discuss, 
+        'room_msgs' : room_msgs,
+        'topics': topics, 
+        'room_count': room_count 
+    }
+
+    return render(req, "rooms/room-home.html", context )
+
+
+def roomPage(req: HttpRequest, pk: str) -> HttpResponse:
+    
+    msg_mode = req.GET.get('msg_mode') if req.GET.get('msg_mode') is not None else 'view'
+    msg_id = int(req.GET.get('msgid')) if req.GET.get('msgid') is not None else 0 # type: ignore
+    msg_del = req.GET.get('msgdel') 
+    
+    discuss = get_object_or_404(Room, id=pk)
+    msgs = discuss.message_set.all() # type: ignore
+    for m in msgs:
+        discuss.participants.add(m.user)
+    
+    participants = discuss.participants.all()
+
+    if msg_del:
+        msg = get_object_or_404(Message, id=int(msg_del))
+        if msg.user == req.user:
+            msg.delete()
+            # Redirect to clear ?msg_del=id from the URL 
+            return redirect('rooms:room-page', pk=discuss.id) # type: ignore
+    
+    if req.method == 'POST':
+        if msg_mode == 'edit' and msg_id:
+            msg = get_object_or_404(Message, id=msg_id)
+
+            # Prevent other users from access msg
+            if msg.user == req.user:
+                new_msg = req.POST.get('body')
+                if new_msg:
+                    msg.body = new_msg # type: ignore
+                    msg.save()
+
+                # Redirect to clear ?msg_mode=edit from the URL and close the edit box
+                return redirect('rooms:room-page', pk=discuss.id) # type: ignore
+        else:
+            body = req.POST.get('body')
+            if body:
+                msg = Message.objects.create(
+                user = req.user,
+                room = discuss,
+                body = body
+                )
+                discuss.participants.add(req.user)
+                return redirect('rooms:room-page', pk=discuss.id) # type: ignore
+
+    return render(req, "rooms/room-page.html", {
+        "discuss": discuss, 
+        'msgs': msgs, 
+        'participants': participants,
+        'msg_mode': msg_mode,
+        'msgid' : msg_id
+        })
+
+
+@login_required(login_url='rooms:login')
+def createRoom(req: HttpRequest)->HttpResponse:
+    form = RoomForm()
+    if req.method == 'POST':
+         form = RoomForm(req.POST)
+         if form.is_valid: 
+             form.save()
+         return redirect("rooms:room-home")
+
+    return render(req, 'rooms/room-form.html', {'form': form})
+
+
+@login_required(login_url='rooms:login')
+def updateRoom(req: HttpRequest, pk: str)->HttpResponse:
+
+    current_room = get_object_or_404(Room, id=pk)
+
+    # Polulate the list with instance of model
+    form = RoomForm(instance=current_room)
+
+    if req.user != current_room.host :
+        return HttpResponse("❌ ⚠️ You are not allowed 😤")
+
+    if req.method == 'POST':
+        # Update the edited instance (remember to add 'instance')
+        form = RoomForm(req.POST, instance=current_room)
+        if form.is_valid: 
+            form.save()
+            return redirect("rooms:room-home")
+
+    return render(req, 'rooms/room-form.html', {'form': form})
+
+
+@login_required(login_url='rooms:login')
+def deleteRoom(req, pk):
+    room = get_object_or_404(Room, id=pk)
+    if req.method == 'POST':
+        room.delete()
+        return redirect('rooms:room-home')
+    return render(req, 'rooms/delete.html', {'room': room})

@@ -1,0 +1,72 @@
+{% extends '../base.html'%}
+
+{% block title %} Room - Only {% endblock %}
+
+{% block content %}
+
+<style>
+    .room-container{
+        display: grid;
+        grid-template-columns: 3fr 1fr
+    }
+</style>
+
+<div class="room-container">
+    <div>
+        <h2>Welcome to room ONLY </h2>
+        <p>{{discuss.id}} &emsp;
+            {{discuss.name}}
+        </p>
+        <div>
+            <p>{{discuss.description}}</p>
+
+            <div class="comment-wrapper">
+                <h3>Conversation</h3>
+
+                {% for msg in msgs %}
+                <div>
+
+                    {% if msg_mode == 'edit' and msgid == msg.id and user == msg.user  %}
+                        <form action="" method="post">
+                            {% csrf_token %}
+                            <input type="text" name="body" value="{{msg.body}}">
+                        </form>
+
+                    {% else %}
+                        <p>{{msg.body}} 
+                            {% if user == msg.user %} 
+                                    &emsp;<a href="{% url 'rooms:room-page' discuss.id%}?msg_mode=edit&msgid={{msg.id}}">Edit</a>&emsp;
+                                    |&emsp;<a href="{% url 'rooms:room-page' discuss.id%}?msgdel={{msg.id}}">Delete</a>
+                            {% endif %}
+                        </p>
+                        <small>@{{msg.user}} - {{msg.created | timesince}}</small>
+                    {% endif %} 
+                    <hr>
+                </div> 
+                {%empty%}
+                        No conversion here <a href="#"> Start one</a>
+                {% endfor %}
+            </div>
+
+            {% if user.is_authenticated %}
+                <div class="comment-form">
+                    <form action="" method="post">
+                        {% csrf_token %}
+                        <input type="text" name="body" placeholder="write your message here ...">
+                    </form>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div>
+        <h3>Participants</h3>
+        <ul>
+            {% for participant in participants %}
+                <li>@{{participant}}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+</div>
+ {% endblock %}

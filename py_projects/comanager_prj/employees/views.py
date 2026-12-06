@@ -1,12 +1,14 @@
-from django.http import HttpRequest, HttpResponse
-from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
+from django.contrib.auth.decorators import login_required, permission_required
+from django.http import HttpRequest, HttpResponse
+from django.shortcuts import get_object_or_404, redirect, render
 
-from .models import Employee
 from .forms import EmployeeForm
+from .models import Employee
 
-# Create your views here.
 
+@login_required
+@permission_required('employees.add_employee', raise_exception=True)
 def emp_add(req: HttpRequest) -> HttpResponse:
     form = EmployeeForm()
 
@@ -29,6 +31,7 @@ def emp_detail(req: HttpRequest, id: int)->HttpResponse:
     return render(req, 'employees/emp_detail.html', context)
 
 
+@login_required
 def emp_edit(req: HttpRequest, id: int)->HttpResponse:
     employee = get_object_or_404(Employee, id=id)
 
@@ -46,7 +49,7 @@ def emp_edit(req: HttpRequest, id: int)->HttpResponse:
         
     return render(req, 'employees/emp_edit.html', {'form': form})
 
-
+@login_required
 def emp_delete(req: HttpRequest, id: int)->HttpResponse:
     emp = get_object_or_404(Employee, id=id)
     user_name = emp.full_name()

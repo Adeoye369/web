@@ -1,0 +1,21 @@
+    <div >
+        
+
+        {% for room in room_discuss %}
+            <div class="sp-card sp-room-list">
+                <span>@{{room.host.username}}</span>
+                <h4><a href="{%url 'rooms:room-page'  room.id%}">{{room.id}}  {{room.name}} </a></h4>
+
+                {% if  user == room.host %}                
+                    <span><a href="{% url 'rooms:update-room' room.id %}"> Edit </a></span> &emsp;
+                    <span><a href="{% url 'rooms:delete-room' room.id %}"> Delete</a></span>
+                {% endif %}
+
+                <span class="sp-topic">{{room.topic.name}}</span> 
+            </div>
+
+            {% empty %}
+            
+            <h2>No Topic Here </h2>
+        {% endfor %}
+    </div>

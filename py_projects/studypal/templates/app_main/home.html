@@ -1,0 +1,23 @@
+{% extends '../base.html'%}
+{% load static %}
+
+{% block title%} Home {% endblock %}
+
+{% block content%}
+<div>
+
+    <h1 class="sp-head">Welcome HomeMer  </h1>
+    
+    <h3 style="width: 50vw; margin: 50px auto">  >> <a href="{% url 'rooms:room-home'%}">Go To Rooms </a></h3>
+    {% include "../_room-list.html" with room_discuss=room_discuss|slice:"2" only %}
+
+    <h1 class="sp-head">Other Discusions Title</h1>
+    <div class="sp-content">
+        {% for i in "sdrdf" %}
+        <div class="sp-card">
+            <h4>&emsp;&emsp;<a href=""> Some other discussions ...</a> </h4>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

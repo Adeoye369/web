@@ -1,0 +1,14 @@
+{% extends '../base.html' %}
+
+{% block title %}Delete | Room {%endblock%}
+{%block content %}
+    <form action="" method="POST">
+        {% csrf_token %}
+        <h2>Are you sure you want to delete Room : 
+            <span style="color: orange; font-weight: bold">'{{room.name|slice:":20"}}...'</span> ?
+        </h2>
+        <button type="submit"> Yes </button> &emsp; 
+        <button> <a href="{{request.META.HTTP_REFERER|default:'/'}}"> NO </a></button>
+    </form>
+    
+{%endblock%}
