@@ -1,0 +1,8 @@
+    <div class="sp-topics sp-side">
+        <h3>Browse Topics</h3>
+        <hr >
+        <h4><a href="{% url 'rooms:room-home'%}"> All </a> </h4>
+        {% for topic in topics  %}
+            <h4><a href="{% url 'rooms:room-home'%}?q={{topic.name}}">{{topic}} </a> </h4>
+        {% endfor %}
+    </div>

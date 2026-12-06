@@ -14,7 +14,9 @@ urlpatterns = [
     path('', views.roomHome, name="room-home" ),
     path('add/', views.createRoom, name='create-room'),
     path('edit/<str:pk>/', views.updateRoom, name='update-room'),
-    path('delete/<str:pk>', views.deleteRoom, name="delete-room"),
+    path('delete/room/<str:pk>', views.deleteRoom, name="delete-room"),
     path('detail/<str:pk>/', views.roomPage, name="room-page" ),
+
+    path('delete/message/<str:pk>', views.deleteMsg, name="delete-msg"),
     
 ]

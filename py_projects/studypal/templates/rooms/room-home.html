@@ -2,41 +2,61 @@
 
 {% block title %}Room Home {%endblock%}
 {%block content %}
-    {% if user.is_authenticated %}
-        <h1>welcome, {{user}}</h1>
-    {% else %}
-        <h1>Room Home </h1>
-    {% endif %}
+        <style>
+
+            button.del-msg{
+                background-color: #0d000e;
+                border-radius: 5px;
+                border: 1px solid #e1ffbb;
+                color: #e1ffbb;
+                margin-bottom: 10px;
+            }
+
+            #my-dialog1 button{
+                background-color: transparent;
+                border: none;
+                cursor: pointer;
+            }
+
+            dialog {
+                border: none;
+                border-radius: 8px;
+                padding: 20px;
+                background-color: #e1ffb2;
+                box-shadow: 4px 4px 12px rgba(0, 0, 0, 0.15);
+            }
+
+            /* Style the dark background overlay */
+            dialog::backdrop {
+                background: rgba(0, 0, 0, 0.5);
+            }
+        </style>
+
+
     <main class="sp-container">
         <aside>
-            <div class="sp-topics sp-side">
-                <h3>Browse Topics</h3>
-                <hr >
-                <h4><a href="{% url 'rooms:room-home'%}"> All </a> </h4>
-                {% for topic in topics  %}
-                    <h4><a href="{% url 'rooms:room-home'%}?q={{topic.name}}">{{topic}} </a> </h4>
-                {% endfor %}
-            </div>
+           {% include "rooms/include/topics_comp.html" %}
         </aside>
         <section >
             <div class="sp-content">
-                <h2><a href="{%url 'rooms:create-room'%}"> Create Room</a> &emsp; {{room_count}} Rooms Currently Avaliable</h2>
+                    
+    
+                <h2>
+                    {% if user.is_authenticated %}
+                        welcome, {{user}}!
+                    {% endif %}
+
+                    &emsp; {{room_count}} 
+                    
+                    Rooms Currently Avaliable.
+                    &emsp; >>>
+                    <a href="{%url 'rooms:create-room'%}"> Create Room</a>
+                </h2>
                 {% include "../_room-list.html" with room_discuss=room_discuss user=user only %}
             </div>
         </section>
         <aside >
-            <div class="sp-participants sp-side">
-                <h3>Recent Activity</h3>
-                <hr>
-                {% for msg in room_msgs %}
-                    <div style="border: 1px dashed gray;padding-left:5px">
-                        <small> @{{msg.user}} {{msg.created | timesince}}</small> <br>
-                        <small>replied to <i>"{{msg.room}}"</i></small>
-                        <p>{{msg}}</p>
-                    </div>
-                {% endfor %}
-            </div>
-
+            {% include "rooms/include/activity_comp.html" %}
         </aside>
     </main>
     

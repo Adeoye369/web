@@ -69,7 +69,7 @@ def roomHome(req: HttpRequest) -> HttpResponse :
         )
     
     room_count = room_discuss.count()
-    room_msgs = Message.objects.all()
+    room_msgs = Message.objects.filter(Q(room__topic__name__icontains=q))
     topics = Topic.objects.all()
 
     context = { 
@@ -88,19 +88,19 @@ def roomPage(req: HttpRequest, pk: str) -> HttpResponse:
     msg_id = int(req.GET.get('msgid')) if req.GET.get('msgid') is not None else 0 # type: ignore
     msg_del = req.GET.get('msgdel') 
     
-    discuss = get_object_or_404(Room, id=pk)
-    msgs = discuss.message_set.all() # type: ignore
+    room = get_object_or_404(Room, id=pk)
+    msgs = room.message_set.all() # type: ignore
     for m in msgs:
-        discuss.participants.add(m.user)
+        room.participants.add(m.user)
     
-    participants = discuss.participants.all()
+    participants = room.participants.all()
 
     if msg_del:
         msg = get_object_or_404(Message, id=int(msg_del))
         if msg.user == req.user:
             msg.delete()
             # Redirect to clear ?msg_del=id from the URL 
-            return redirect('rooms:room-page', pk=discuss.id) # type: ignore
+            return redirect('rooms:room-page', pk=room.id) # type: ignore
     
     if req.method == 'POST':
         if msg_mode == 'edit' and msg_id:
@@ -114,20 +114,20 @@ def roomPage(req: HttpRequest, pk: str) -> HttpResponse:
                     msg.save()
 
                 # Redirect to clear ?msg_mode=edit from the URL and close the edit box
-                return redirect('rooms:room-page', pk=discuss.id) # type: ignore
+                return redirect('rooms:room-page', pk=room.id) # type: ignore
         else:
             body = req.POST.get('body')
             if body:
                 msg = Message.objects.create(
                 user = req.user,
-                room = discuss,
+                room = room,
                 body = body
                 )
-                discuss.participants.add(req.user)
-                return redirect('rooms:room-page', pk=discuss.id) # type: ignore
+                room.participants.add(req.user)
+                return redirect('rooms:room-page', pk=room.id) # type: ignore
 
     return render(req, "rooms/room-page.html", {
-        "discuss": discuss, 
+        "discuss": room, 
         'msgs': msgs, 
         'participants': participants,
         'msg_mode': msg_mode,
@@ -175,3 +175,10 @@ def deleteRoom(req, pk):
         room.delete()
         return redirect('rooms:room-home')
     return render(req, 'rooms/delete.html', {'room': room})
+
+
+@login_required(login_url='rooms:login')
+def deleteMsg(req, pk):
+    msg = get_object_or_404(Message, id=pk)
+    msg.delete()
+    return redirect('rooms:room-home')

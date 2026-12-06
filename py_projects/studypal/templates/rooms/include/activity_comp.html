@@ -1,0 +1,26 @@
+            <div class="sp-participants sp-side">
+                <h3>Recent Activity</h3>
+                <hr>
+                {% for msg in room_msgs %}
+                    <div style="border: 1px dashed gray;padding-left:5px">
+                        <small> @{{msg.user}} {{msg.created | timesince}}</small> <br>
+                        <small>replied to <i>"{{msg.room}}"</i></small>
+                        <p>{{msg}}</p>
+                        
+                        {% if request.user == msg.user %}
+                            <button class='del-msg' command="show-modal" commandfor="my-dialog1">delete msg</button>
+
+                            <dialog id="my-dialog1">
+                                <p>Do you want to delete "<i>{{msg}}</i>"?</p>
+                                <p> 
+                                    <span><a href="{% url 'rooms:delete-msg' msg.id %}">Yes</a></span> &emsp;&emsp; 
+                                    <span><button commandfor="my-dialog1" command="close">No</button></span></p>
+                            </dialog>
+
+                        {% endif %}
+
+
+
+                    </div>
+                {% endfor %}
+            </div>
