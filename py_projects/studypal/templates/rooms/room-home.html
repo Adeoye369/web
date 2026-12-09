@@ -2,36 +2,6 @@
 
 {% block title %}Room Home {%endblock%}
 {%block content %}
-        <style>
-
-            button.del-msg{
-                background-color: #0d000e;
-                border-radius: 5px;
-                border: 1px solid #e1ffbb;
-                color: #e1ffbb;
-                margin-bottom: 10px;
-            }
-
-            #my-dialog1 button{
-                background-color: transparent;
-                border: none;
-                cursor: pointer;
-            }
-
-            dialog {
-                border: none;
-                border-radius: 8px;
-                padding: 20px;
-                background-color: #e1ffb2;
-                box-shadow: 4px 4px 12px rgba(0, 0, 0, 0.15);
-            }
-
-            /* Style the dark background overlay */
-            dialog::backdrop {
-                background: rgba(0, 0, 0, 0.5);
-            }
-        </style>
-
 
     <main class="sp-container">
         <aside>
@@ -52,7 +22,7 @@
                     &emsp; >>>
                     <a href="{%url 'rooms:create-room'%}"> Create Room</a>
                 </h2>
-                {% include "../_room-list.html" with room_discuss=room_discuss user=user only %}
+                {% include "../_room-list.html" with room_discuss=room_discuss page=page user=user only %}
             </div>
         </section>
         <aside >

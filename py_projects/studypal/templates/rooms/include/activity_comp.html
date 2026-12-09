@@ -3,7 +3,12 @@
                 <hr>
                 {% for msg in room_msgs %}
                     <div style="border: 1px dashed gray;padding-left:5px">
-                        <small> @{{msg.user}} {{msg.created | timesince}}</small> <br>
+                        <small>
+                            {% if page == 'home-page' %}
+                                <a href="{url 'user-profile' msg.user.id}">@{{msg.user}}</a> 
+                            {% endif %}
+
+                              {{msg.created | timesince}}</small> <br>
                         <small>replied to <i>"{{msg.room}}"</i></small>
                         <p>{{msg}}</p>
                         

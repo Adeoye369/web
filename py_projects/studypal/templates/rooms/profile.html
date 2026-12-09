@@ -1,0 +1,102 @@
+{% extends "../base.html" %}
+
+{% block title %}User Profile{%endblock%}
+
+{%block content%}
+
+
+
+
+<style>
+    /* 1. The Reset Rule */
+/* Only removes bullets/numbers if role="list" is explicitly present */
+ul[role='list'],
+ol[role='list'] {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* 2. Example: Horizontal Navigation Bar */
+.nav-list {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav-list a {
+  text-decoration: none;
+  color: #1a1a1a;
+  font-weight: 600;
+}
+
+/* 3. Example: Custom-Styled Ordered List */
+.step-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.step-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Re-creating custom numbers using CSS counters */
+.step-list li::before {
+  content: counter(list-item);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1 rem;
+  border-radius: 60%;
+  background-color: #0066cc;
+  color: white;
+  font-size: 0.875rem;
+  font-weight: bold;
+}
+
+</style>
+
+<!-- Navigation menu: bullets removed, accessibility preserved -->
+<nav aria-label="Main">
+  <ul role="list" class="nav-list">
+    <li><a href="/">Home</a></li>
+    <li><a href="/about">About</a></li>
+    <li><a href="/contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- Custom numbered steps: default numbers removed, custom counters added -->
+<ol role="list" class="step-list">
+  <li>Create an account</li>
+  <li>Verify your email</li>
+  <li>Start building</li>
+</ol>
+
+<!-- Standard article list: keeps default browser bullets because it has no role="list" -->
+<ul>
+  <li>Regular bullet point one</li>
+  <li>Regular bullet point two</li>
+</ul>
+
+
+    <main class="sp-container">
+        <aside>
+           {% include "rooms/include/topics_comp.html" %}
+        </aside>
+        <section >
+            <div class="sp-content">
+                <h1>{{user.username}}</h1>
+                {% include "../_room-list.html" with room_discuss=room_discuss page=page user=request.user only %}
+            </div>
+        </section>
+        <aside >
+            {% include "rooms/include/activity_comp.html" %}
+        </aside>
+    </main>
+    
+
+{%endblock%}
+
+

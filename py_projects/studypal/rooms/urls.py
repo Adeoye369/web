@@ -18,5 +18,7 @@ urlpatterns = [
     path('detail/<str:pk>/', views.roomPage, name="room-page" ),
 
     path('delete/message/<str:pk>', views.deleteMsg, name="delete-msg"),
+
+    path('user/profile/<str:pk>', views.userProfile, name="user-profile")
     
 ]

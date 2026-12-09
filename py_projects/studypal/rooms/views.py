@@ -7,7 +7,7 @@ from django.http import HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 
 from .forms import RoomForm
-from .models import Room, Topic, Message
+from .models import Room, Topic, Message, User
 
 
 def loginUser(req) :
@@ -62,6 +62,7 @@ def roomHome(req: HttpRequest) -> HttpResponse :
    
     q = req.GET.get('q') if req.GET.get('q') != None else ""
 
+    page ='home-page'
     room_discuss = Room.objects.filter( 
         Q(topic__name__icontains=q) | 
         Q(name__icontains=q) | 
@@ -76,7 +77,8 @@ def roomHome(req: HttpRequest) -> HttpResponse :
         'room_discuss': room_discuss, 
         'room_msgs' : room_msgs,
         'topics': topics, 
-        'room_count': room_count 
+        'room_count': room_count ,
+        'page': page
     }
 
     return render(req, "rooms/room-home.html", context )
@@ -141,7 +143,10 @@ def createRoom(req: HttpRequest)->HttpResponse:
     if req.method == 'POST':
          form = RoomForm(req.POST)
          if form.is_valid: 
-             form.save()
+            room_post = form.save(commit=False)
+            room_post.host = req.user
+            room_post.save()
+            
          return redirect("rooms:room-home")
 
     return render(req, 'rooms/room-form.html', {'form': form})
@@ -182,3 +187,23 @@ def deleteMsg(req, pk):
     msg = get_object_or_404(Message, id=pk)
     msg.delete()
     return redirect('rooms:room-home')
+
+
+# =============== User profile Related functions ================= #
+
+def userProfile(req, pk):
+
+    page = 'profile'
+    user = get_object_or_404(User, id=pk)
+    user_rooms = user.room_set.all() # type: ignore
+    room_msgs = user.message_set.all()  # type: ignore
+    topics = Topic.objects.all()
+    
+    context = {
+        'user': user,
+        'room_discuss': user_rooms,
+        'room_msgs' : room_msgs,
+        'topics': topics,
+        'page': page
+    }
+    return render(req, "rooms/profile.html", context)
