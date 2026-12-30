@@ -43,6 +43,8 @@ INSTALLED_APPS = [
     "rest_framework",
 ]
 
+AUTH_USER_MODEL  = 'rooms.User'
+
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
@@ -81,9 +83,9 @@ DATABASES = {
     'default': {
         # 'ENGINE': 'django.db.backends.sqlite3',
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME' : 'studypal_db',
-        'USER': 'studypal_user',
-        'PASSWORD': 'Myoa#2008MyDjangoUser',
+        'NAME' : 'studybud2_db',
+        'USER': 'studybud2_user',
+        'PASSWORD':'Myoa#2008StudyBud2User',
         'HOST': 'localhost',
         'PORT': '5432'
     }
