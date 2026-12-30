@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/style.css">
+    <title>Some Template</title>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <a href="/" class="header__logo">
+                <img src="assets/logo.png" alt="logo" />
+                <h1>Studypal</h1>
+            </a>
+
+            <form action="" method="get" class="header__search">
+                <label>
+                    <span class="icon search"></span>
+                    <input type="text" placeholder="Search for a room">
+                </label>
+            </form>
+
+            <nav class="header__menu">
+                    <div class="header__user">
+                        <a href="profile.html">
+                            <div class="avatar avatar--medium active">
+                                <img src="https://randomuser.me/api/portraits/men/10.jpg" />
+                            </div>
+                            <p>John Doe <span>@john_doe</span></p>
+                        </a>
+                        <button class="dropdown-button">
+                            <span class="icon chevron-down"></span>
+                        </button>
+    
+                        <div class="dropdown-menu">
+                            <a href="settings.html" class="dropdown-item">
+                                <img src="assets/tools.svg" alt="tools">
+                                <span> Settings </span>
+                            </a>
+                            <a href="login.html" class="dropdown-item">
+                                <img src="assets/sign-out.svg" alt="sign-out">
+                                <span>Logout</span>
+                            </a>
+                        </div>
+                    </div>
+            </nav>
+        </div> <!-- End container-->
+    </header> <!-- End Header-->
+    
+    <main class="create-room">
+        <div class="container">
+
+
+            <div class="create-room__box card">
+                    <div class="card__header">
+                        <div class="card__header-left">
+                            <a href="#">
+                                <span class="icon arrow-left"></span>
+                            </a>
+                            <h3>Create Room </h3>
+                        </div>
+                    </div>
+     
+
+                    <div class="card__content ">
+                        <form class="form" action="#" method="post">
+
+                            <div class="form__group">
+                                <label for="room-name">Room Name</label>
+                                <input name="room-name" type="text" placeholder="Thread name - e.g Which is better Django vs Flash " />
+                            </div>
+
+                            <div class="form__group">
+                                <label for="topic">Topic</label>
+                                <input type="text" placeholder= "e.g. Javascript " />
+                            </div>
+
+                            <div class="form__group">
+                                <label for="description">About</label>
+                                <textarea name="description" id="">What is this topic discussion about ...</textarea>
+                            </div>
+
+                            <div class="form__group btn--group">
+                                    <btn class="btn btn--pill">cancel</btn>
+                                    <btn class="btn btn--main">Create Room </btn>
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </div> <!-- end card -->
+
+            </div> <!-- End activities-->
+        </div><!-- End container-->
+    </main><!-- End Main-->
+
+
+</body>
+</html>

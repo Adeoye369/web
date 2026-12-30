@@ -1,31 +1,47 @@
-            <div class="sp-participants sp-side">
-                <h3>Recent Activity</h3>
-                <hr>
+
+            <div class="activities card">
+                    <div class="card__header">
+                        <h3>Recent Activities</h3>
+                    </div>
                 {% for msg in room_msgs %}
-                    <div style="border: 1px dashed gray;padding-left:5px">
-                        <small>
-                            {% if page == 'home-page' %}
-                                <a href="{url 'user-profile' msg.user.id}">@{{msg.user}}</a> 
-                            {% endif %}
+                    <div class="card__content card--border">
+                        <div class="activities__user">
+                            {% comment %} <a  href="{url 'user-profile' msg.user.id}" > {% endcomment %}
+                            <a  href="#" >
+                                <div>
+                                    <div class="avatar avatar--small">
+                                    <img  src="https://randomuser.me/api/portraits/men/10.jpg" alt="#">
+                                    </div>
+                                    <p> @{{msg.user}}
+                                        <span>{{msg.created | timesince}} </span>
+                                    </p>
+                                </div>
 
-                              {{msg.created | timesince}}</small> <br>
-                        <small>replied to <i>"{{msg.room}}"</i></small>
-                        <p>{{msg}}</p>
+                                <span class="icon close"></span>
+                            </a>
+                        </div>
+                        <div class="activities__box-content">
+                            <p>replied to post "<span>{{msg.room}}</span>"</p>
                         
-                        {% if request.user == msg.user %}
-                            <button class='del-msg' command="show-modal" commandfor="my-dialog1">delete msg</button>
+                            <div class="activities__comment">
+                                <p>{{msg}}</p>
+                                {% if request.user == msg.user %}
+                                    <button class='btn btn--pill btn--del' command="show-modal" commandfor="my-dialog1">delete msg</button>
 
-                            <dialog id="my-dialog1">
-                                <p>Do you want to delete "<i>{{msg}}</i>"?</p>
-                                <p> 
-                                    <span><a href="{% url 'rooms:delete-msg' msg.id %}">Yes</a></span> &emsp;&emsp; 
-                                    <span><button commandfor="my-dialog1" command="close">No</button></span></p>
-                            </dialog>
-
-                        {% endif %}
+                                        <dialog id="my-dialog1" class="activities__dialog">
+                                            <p>Do you want to delete "<i>{{msg}}</i>"</p>
+                                            <p> 
+                                                <span><a class="btn btn--pill btn--del" href="{% url 'rooms:delete-msg' msg.id %}">Yes</a></span> &emsp;&emsp; 
+                                                <span><button class="btn  btn--pill-sm"  commandfor="my-dialog1" command="close">No</button></span></p>
+                                        </dialog>
 
 
+                                {% endif %}
+                            </div>
+                        </div>
 
                     </div>
                 {% endfor %}
-            </div>
+                </div> <!-- end card -->
+
+            </div> 

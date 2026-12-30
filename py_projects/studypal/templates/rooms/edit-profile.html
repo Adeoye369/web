@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+{% extends "../base.html" %}
+
+{% block title %}User Profile{%endblock%}
+
+{%block content%}
+
+    {% load static %}
+    <main class="create-room">
+        <div class="container">
+
+
+            <div class="create-room__box card">
+                    <div class="card__header">
+                        <div class="card__header-left">
+                            <a href="{% url 'rooms:user-profile' user.id %}">
+                                <span class="icon arrow-left"></span>
+                            </a>
+                            <h3>Edit Profile </h3>
+                        </div>
+                    </div>
+     
+
+                    <div class="card__content ">
+                        <form class="form" action="{% url 'rooms:edit-profile' %}" method="post">
+                            {% csrf_token %}
+                            <!--
+                            <div class="form__group">
+                                <label for="avatar" class="upload--avatar">
+                                    <input id="avatar" name="avatar" type="file" accept="image/*"  hidden/>
+                                    <img id="avatar-preview" src="{% static 'assets/avatar.svg'%}" alt="">
+                                    <h3>Upload Avatar </h3>
+                                </label>
+                            </div>
+
+                            <div class="form__group">
+                                <label for="fullname">Full Name</label>
+                                <input type="text" id="fullname" name="fullname" value='{{user.last_name}} {{user.first_name}}' placeholder="e.g Mutaro Avani" />
+                            </div>
+
+                            <div class="form__group">
+                                <label for="username">Username</label>
+                                <input type="text" id="username" name="username" value="{{user.username}}" "e.g. mutaroAv77 " />
+                            </div>
+
+                            <div class="form__group">
+                                <label for="email">Email</label>
+                                <input type="text" id="email" name="email" value="{{user.email}}" placeholder= "e.g. mutaroavani@yourmail.com " />
+                            </div>
+
+                            <div class="form__group">
+                                <label for="aboutuser">About</label>
+                                <textarea name="aboutuser" id="aboutuser">{% if user.bio %} {{user.bio}}
+                                     {% else %}Let us know more about you ...{% endif %}
+                                    </textarea>
+                            </div>
+                            -->
+                            {% for field in form %}
+                                <div class="form__group">
+                                    <label for="{{field.label}}">{{field.label}}</label>
+                                    {{field}}
+                                </div>
+                            {% endfor %}
+
+                            <div class="form__group btn--group">
+                                    <button class="btn btn--pill">cancel</button>
+                                    <button type='submit' class="btn btn--main">Update </button>
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </div> <!-- end card -->
+
+            </div> <!-- End activities-->
+        </div><!-- End container-->
+    </main><!-- End Main-->
+
+
+{% endblock %}

@@ -19,6 +19,10 @@ urlpatterns = [
 
     path('delete/message/<str:pk>', views.deleteMsg, name="delete-msg"),
 
-    path('user/profile/<str:pk>', views.userProfile, name="user-profile")
+    path('user/profile/<str:pk>', views.userProfile, name="user-profile"),
+    path('user/profile/edit/', views.userEditProfile, name="edit-profile"),
+
+    path('topics/', views.topicsPage, name='topics'),
+    path('activities/', views.activitiesPage, name="activities")
     
 ]

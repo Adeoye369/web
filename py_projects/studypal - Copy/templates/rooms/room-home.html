@@ -1,0 +1,38 @@
+{% extends '../base.html' %}
+
+{% block title %}Room Home {%endblock%}
+{%block content %}
+
+    <main class="main main--index">
+        <div class="container">
+            <!-- Topic Begin-->
+            {% include "rooms/include/topics_comp.html" %}
+            <!-- Topic End-->
+
+            <div class="room-list">
+
+                <div class="room-list__top">
+                    <div>
+                        <h2>Study Room </h2>
+                        <p>{{ room_count }} Rooms available</p>
+                    </div>
+
+                    <a href="{%url 'rooms:create-room'%}"> 
+                        <button class="btn btn--main">
+                            Create Room
+                        </button>
+                    </a>
+                </div>
+
+                {% include "../_room-list.html" with room_discuss=room_discuss page=page user=user only %}
+
+            </div> <!-- End room-list -->
+
+            <!-- ACTIVITIES BEGIN -->
+            {% include "rooms/include/activity_comp.html" %}
+            <!-- ACTIVITIES END -->
+
+        </div>
+    </main>
+    
+{%endblock%}

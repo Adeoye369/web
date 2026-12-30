@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %} Topics {% endblock %}
+
+{% block content %}
+
+
+<div class="card " style="width: min(700px, 80vw);margin: auto">
+    <div class="topic__header">
+        <a href="{{request.META.HTTP_REFERER | default:'/'}}">
+            <span class="icon arrow-left"></span>
+        </a>
+        <h2>Browse Topics</h2>
+    </div>
+    <div class="header__search">
+            <form action="" method="GET">
+            <label>
+                <span class="icon search"></span>
+                <input type="text" name=q placeholder="Search for a room">
+            </label>
+        </form>
+    </div>
+
+    <ul class="topic__list">
+        <li>
+            <a href="{% url 'rooms:room-home'%}" class="active">All <span>{{room_count}}</span></a>
+        </li>
+        {% for topic in topics  %}
+        <li><a href="{% url 'rooms:room-home'%}?q={{topic.name}}"> {{topic}} <span>{{topic.room_set.all.count}}</span></a></li>
+        {% endfor %}
+
+    </ul>
+    <a href="#" class="btn btn--link">
+        More 
+        <span class="icon chevron-down"></span>
+    </a> 
+</div>
+
+
+{% endblock %}

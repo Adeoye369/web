@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script type="module" src="script.js"></script>
+    <title>Some Template</title>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <a href="/" class="header__logo" >
+                <img src="assets/logo.png" alt="logo" />
+                <h1>Studypal</h1>
+            </a>
+            <div class="header__search">
+                <form action="" method="get">
+                    <label>
+                        <span class="icon search"></span>
+                        <input type="text" placeholder="Search for a room">
+                    </label>
+                </form>
+                <div class="mobile-menu-btn">
+                    <a href="#" id="topics-btn" class="btn btn--pill">
+                        Topics
+                    </a>
+                    <a href="#" id="activities-btn" class="btn btn--pill">
+                        Activities
+                    </a>
+                </div>
+            </div>
+
+            <nav class="header__menu">
+                    <div class="header__user">
+                        <a href="profile.html">
+                            <div class="avatar avatar--medium active">
+                                <img src="https://randomuser.me/api/portraits/men/10.jpg" />
+                            </div>
+                            <p>John Doe <span>@john_doe</span></p>
+                        </a>
+                        <button class="dropdown-button">
+                            <span class="icon chevron-down"></span>
+                        </button>
+    
+                        <div class="dropdown-menu">
+                            <a href="settings.html" class="dropdown-item">
+                                <span class="icon tools"></span>
+                                <span> Settings </span>
+                            </a>
+                            <a href="login.html" class="dropdown-item">
+                                <span class="icon signout"></span>
+                                <span>Logout</span>
+                            </a>
+                        </div>
+                    </div>
+            </nav>
+        </div> <!-- End container-->
+    </header> <!-- End Header-->
+    
+    <main class="create-room">
+        <div class="container">
+
+
+            <div class="create-room__box card">
+                    <div class="card__header">
+                        <div class="card__header-left">
+                            <a href="#">
+                                <span class="icon arrow-left"></span>
+                            </a>
+                            <h3>Settings </h3>
+                        </div>
+                    </div>
+     
+
+                    <div class="card__content ">
+                        <form class="form" action="#" method="post">
+
+                            <div class="form__group">
+                                <label for="avatar" class="upload--avatar">
+                                    <input id="avatar" name="avatar" type="file" accept="image/*"  hidden/>
+                                    <img id="avatar-preview" src="assets/avatar.svg" alt="">
+                                    <h3>Upload Avatar </h3>
+                                </label>
+                            </div>
+
+                            <div class="form__group">
+                                <label for="fullname">Full Name</label>
+                                <input type="text" id="fullname" name="fullname"  placeholder="e.g Mutaro Avani" />
+                            </div>
+
+                            <div class="form__group">
+                                <label for="username">Username</label>
+                                <input type="text" id="username" name="username" placeholder= "e.g. mutaroAv77 " />
+                            </div>
+
+                            <div class="form__group">
+                                <label for="email">Email</label>
+                                <input type="text" id="email" name="email" placeholder= "e.g. mutaroavani@yourmail.com " />
+                            </div>
+
+                            <div class="form__group">
+                                <label for="aboutuser">About</label>
+                                <textarea name="aboutuser" id="aboutuser"> Let us know more about you ...</textarea>
+                            </div>
+
+                            <div class="form__group btn--group">
+                                    <btn class="btn btn--pill">cancel</btn>
+                                    <btn class="btn btn--main">Update </btn>
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </div> <!-- end card -->
+
+            </div> <!-- End activities-->
+        </div><!-- End container-->
+    </main><!-- End Main-->
+
+
+</body>
+</html>

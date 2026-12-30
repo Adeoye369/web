@@ -6,8 +6,8 @@ from django.db.models import Q
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 
-from .forms import RoomForm
-from .models import Room, Topic, Message, User
+from .forms import RoomForm, UserForm
+from .models import Message, Room, Topic, User
 
 
 def loginUser(req) :
@@ -57,29 +57,25 @@ def logoutUser(req):
     return redirect('rooms:room-home')
 
 
-
 def roomHome(req: HttpRequest) -> HttpResponse :
    
     q = req.GET.get('q') if req.GET.get('q') != None else ""
 
     page ='home-page'
-    room_discuss = Room.objects.filter( 
-        Q(topic__name__icontains=q) | 
-        Q(name__icontains=q) | 
-        Q(description__icontains=q)
-        )
-    
-    room_count = room_discuss.count()
+    room_discuss = Room.objects.filter( Q(topic__name__icontains=q) | Q(name__icontains=q) | Q(description__icontains=q))
+    room_count = Room.objects.all().count()
     room_msgs = Message.objects.filter(Q(room__topic__name__icontains=q))
     topics = Topic.objects.all()
 
+
     context = { 
         'room_discuss': room_discuss, 
-        'room_msgs' : room_msgs,
-        'topics': topics, 
-        'room_count': room_count ,
-        'page': page
+        'room_msgs' : room_msgs[:4],
+        'topics': topics[:4], 
+        'room_count': room_count,
+        'page': page,
     }
+
 
     return render(req, "rooms/room-home.html", context )
 
@@ -139,38 +135,60 @@ def roomPage(req: HttpRequest, pk: str) -> HttpResponse:
 
 @login_required(login_url='rooms:login')
 def createRoom(req: HttpRequest)->HttpResponse:
+    topics = Topic.objects.all()
     form = RoomForm()
-    if req.method == 'POST':
-         form = RoomForm(req.POST)
-         if form.is_valid: 
-            room_post = form.save(commit=False)
-            room_post.host = req.user
-            room_post.save()
-            
-         return redirect("rooms:room-home")
 
-    return render(req, 'rooms/room-form.html', {'form': form})
+    if req.method == 'POST':
+        topic_name = req.POST.get('topic')
+        topic, created = Topic.objects.get_or_create(name=topic_name,)
+
+        Room.objects.create(
+            host=req.user,
+            topic=topic,
+            name=req.POST.get('name'),
+            description=req.POST.get('description')
+        )
+
+        return redirect("rooms:room-home")
+
+    return render(req, 'rooms/room-form.html', {
+        'form': form, 
+        'topics': topics
+        })
 
 
 @login_required(login_url='rooms:login')
 def updateRoom(req: HttpRequest, pk: str)->HttpResponse:
 
-    current_room = get_object_or_404(Room, id=pk)
+    topics = Topic.objects.all()
+    room = get_object_or_404(Room, id=pk)
 
     # Polulate the list with instance of model
-    form = RoomForm(instance=current_room)
+    form = RoomForm(instance=room)
 
-    if req.user != current_room.host :
+    if req.user != room.host :
         return HttpResponse("❌ ⚠️ You are not allowed 😤")
 
     if req.method == 'POST':
-        # Update the edited instance (remember to add 'instance')
-        form = RoomForm(req.POST, instance=current_room)
-        if form.is_valid: 
-            form.save()
-            return redirect("rooms:room-home")
+        # # Update the edited instance (remember to add 'instance')
+        # form = RoomForm(req.POST, instance=current_room)
+        # if form.is_valid: 
+        #     form.save()
+        topic_name = req.POST.get('topic')
+        topic, created = Topic.objects.get_or_create(name=topic_name)
 
-    return render(req, 'rooms/room-form.html', {'form': form})
+        room.name = req.POST.get('name')  # type: ignore
+        room.topic = topic
+        room.description = req.POST.get('description')
+        room.save()
+
+        return redirect("rooms:room-home")
+
+    return render(req, 'rooms/room-form.html', {
+        'form': form,
+        'topics' : topics, 
+        'room': room
+        })
 
 
 @login_required(login_url='rooms:login')
@@ -204,6 +222,38 @@ def userProfile(req, pk):
         'room_discuss': user_rooms,
         'room_msgs' : room_msgs,
         'topics': topics,
-        'page': page
+        'page': page,
+        'room_count': Room.objects.all().count()
     }
     return render(req, "rooms/profile.html", context)
+
+
+@login_required(login_url='rooms:login')
+def userEditProfile(req):
+
+    user = req.user
+    form = UserForm(instance=user)
+   
+    if req.method == 'POST':
+        form = UserForm(req.POST, instance=user)
+        if form.is_valid:
+            form.save()
+            return redirect('rooms:user-profile', user.id)
+        else:
+            print('UserForm NOT VALID')
+    return render(req, 'rooms/edit-profile.html', {
+        'form' : form
+    })
+
+def topicsPage (req):
+    q = req.GET.get('q') if req.GET.get('q') != None else '' 
+    room_count = Room.objects.all().count()
+    topics =  Topic.objects.filter(name__icontains=q)
+
+    return render(req, "rooms/topics.html", {'room_count':room_count, 'topics':topics})
+
+
+def activitiesPage(req):
+    room_msgs = Message.objects.all()
+    return render(req, 'rooms/activities.html', {'room_msgs': room_msgs})
+

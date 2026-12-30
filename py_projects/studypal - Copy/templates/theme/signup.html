@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/style.css">
+    <title>Sign up </title>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <a href="/" class="header__logo" >
+                <img src="assets/logo.png" alt="logo" />
+                <h1>Studypal</h1>
+            </a>
+            <div class="header__search">
+                <form action="" method="get">
+                    <label>
+                        <span class="icon search"></span>
+                        <input type="text" placeholder="Search for a room">
+                    </label>
+                </form>
+                <div class="mobile-menu-btn">
+                    <a href="#" class="btn btn--pill">
+                        Topics
+                    </a>
+                    <a href="#" class="btn btn--pill">
+                        Activities
+                    </a>
+                </div>
+            </div>
+
+            <nav class="header__menu">
+                    <div class="header__user">
+                        <a href="profile.html">
+                            <div class="avatar avatar--medium active">
+                                <img src="https://randomuser.me/api/portraits/men/10.jpg" />
+                            </div>
+                            <p>John Doe <span>@john_doe</span></p>
+                        </a>
+                        <button class="dropdown-button">
+                            <span class="icon chevron-down"></span>
+                        </button>
+    
+                        <div class="dropdown-menu">
+                            <a href="settings.html" class="dropdown-item">
+                                <img src="assets/tools.svg" alt="tools">
+                                <span> Settings </span>
+                            </a>
+                            <a href="login.html" class="dropdown-item">
+                                <img src="assets/sign-out.svg" alt="sign-out">
+                                <span>Logout</span>
+                            </a>
+                        </div>
+                    </div>
+            </nav>
+        </div> <!-- End container-->
+    </header> <!-- End Header-->
+    <main class="signup">
+        <div class="container">
+
+
+            <div class="signup__box card">
+                    <div class="card__header">
+                        <div class="card__header-center">
+                            <h3> Edit your profile </h3>
+                        </div>
+                    </div>
+
+
+                    <div class="card__content ">
+                        <div class="signin__label">
+                            <h3>find the right discussing partner!</h3>
+                        </div>
+                        <form class="form" action="#" method="post">
+
+                            <div class="form__group">
+                                <label for="fullname">Full name</label>
+                                <input id="fullname" name="fullname" type="text" placeholder="e.g Mark Joseph" />
+                            </div>
+
+                            <div class="form__group">
+                                <label for="username">Username </label>
+                                <input id="username" name="username" type="text" placeholder="e.g markJvj25" />
+                            </div>
+
+                            <div class="form__group">
+                                <label for="password">Password </label>
+                                <input id="password" name="password" type="password" placeholder= "***********" />
+                            </div>
+
+                            <div class="form__group">
+                                <label for="confirmpassword">Confirm Password </label>
+                                <input id="confirmpassword" name="confirmpassword" type="password" placeholder= "***********" />
+                            </div>
+
+                            <div class="form__group btn--center">
+                                    <button class="btn btn--main">
+                                        <span class="icon lock"></span>
+                                        Sign Up
+                                     </button>
+                            </div>
+                        </form>
+                        <div class="auth__action">
+                            <p>Already have an account? </p>
+                            <a href="/login.html"> Login </a>
+
+                        </div>
+                        <div class="auth__div">
+                            <hr>
+                            <span>or</span>
+                        </div>
+
+                        <div class="auth__other">
+                            <div class="btn--center">
+                                <button class="btn btn--zoho">
+                                    Login with Zoho
+                            </button>
+                            </div>
+                        </div>
+                    </div>
+            
+
+                </div> <!-- end card -->
+
+            </div> <!-- End activities-->
+        </div><!-- End container-->
+    </main><!-- End Main-->
+
+
+</body>
+</html>

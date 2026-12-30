@@ -1,0 +1,158 @@
+{% extends "../base.html" %}
+
+{% block title %}User Profile{%endblock%}
+
+{%block content%}
+
+
+<!--
+<style>
+    /* 1. The Reset Rule */
+/* Only removes bullets/numbers if role="list" is explicitly present */
+ul[role='list'],
+ol[role='list'] {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* 2. Example: Horizontal Navigation Bar */
+.nav-list {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav-list a {
+  text-decoration: none;
+  color: #1a1a1a;
+  font-weight: 600;
+}
+
+/* 3. Example: Custom-Styled Ordered List */
+.step-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.step-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Re-creating custom numbers using CSS counters */
+.step-list li::before {
+  content: counter(list-item);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1 rem;
+  border-radius: 60%;
+  background-color: #0066cc;
+  color: white;
+  font-size: 0.875rem;
+  font-weight: bold;
+}
+
+</style> 
+
+ Navigation menu: bullets removed, accessibility preserved 
+<nav aria-label="Main">
+  <ul role="list" class="nav-list">
+    <li><a href="/">Home</a></li>
+    <li><a href="/about">About</a></li>
+    <li><a href="/contact">Contact</a></li>
+  </ul>
+</nav> 
+
+ Custom numbered steps: default numbers removed, custom counters added 
+<ol role="list" class="step-list">
+  <li>Create an account</li>
+  <li>Verify your email</li>
+  <li>Start building</li>
+</ol>
+
+ Standard article list: keeps default browser bullets because it has no role="list"
+<ul>
+  <li>Regular bullet point one</li>
+  <li>Regular bullet point two</li>
+</ul> 
+-->
+
+
+
+    <main class="main main--index">
+        <div class="container">
+        
+           {% include "rooms/include/topics_comp.html" %}
+        
+            <div class="room-list">
+
+                <div class="profile">
+                    <div class="profile__avatar">
+                        <div class="avatar avatar--large active">
+                        <img src="https://randomuser.me/api/portraits/men/11.jpg">
+                        </div>
+                    </div>
+                    <div class="profile__info">
+                        <h3>{{user}}</h3>
+                        <p>@{{user}}</p>
+
+                        {% if request.user == user %}
+                          <a href="{% url 'rooms:edit-profile' %}" class="btn btn--main btn--pill">Edit Profile</a>
+                        {% endif %}
+                    </div>
+                    <div class="profile__about">
+                        <h3>About</h3>
+                        <p>
+                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Consequuntur illo tenetur
+                        facilis sunt nemo debitis quisquam hic atque aut? Ducimus alias placeat optio
+                        accusamus repudiandae quis ab ex exercitationem rem?
+                        </p>
+
+                        <h3>Study Room Hosted by <span>@{{user}}</span></h3>
+                    </div>
+                </div>
+                  {% for room in room_discuss %}
+            
+                  <div class="room card">
+                      <div class="room__user">
+                              <a href="#">
+                                  <div class="avatar avatar--small">
+                                      <img  src="https://randomuser.me/api/portraits/men/10.jpg" alt="#">
+                                  </div>
+                                  <p> @{{room.host.username}}</p>
+                              </a>
+                              <span>{{room.created | timesince}} </span>
+                      </div>
+                      <a href="{% url 'rooms:room-page' room.id  %}"  class="room__title">
+                          <h2> {{room.name}} </h2>
+                      </a> 
+                      <p class="room__content">
+  
+                      </p>
+                      <div class="room__info">
+                     
+                              <p>
+                                  <span class="icon multi-user"></span>
+                                  {{room.participants.count}} Joined
+                              </p>
+                              <span>CSharp</span>
+                         
+                      </div>
+                  </div>       <!-- End room -->
+                
+                  {% endfor %}
+
+            </div> <!-- End room-list -->
+
+        
+            {% include "rooms/include/activity_comp.html" %}
+          </div>
+    </main>
+    
+
+{%endblock%}
+
+

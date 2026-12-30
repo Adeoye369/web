@@ -1,0 +1,47 @@
+
+            <div class="activities card">
+                    <div class="card__header">
+                        <h3>Recent Activities</h3>
+                    </div>
+                {% for msg in room_msgs %}
+                    <div class="card__content card--border">
+                        <div class="activities__user">
+                            {% comment %} <a  href="{url 'user-profile' msg.user.id}" > {% endcomment %}
+                            <a  href="#" >
+                                <div>
+                                    <div class="avatar avatar--small">
+                                    <img  src="https://randomuser.me/api/portraits/men/10.jpg" alt="#">
+                                    </div>
+                                    <p> @{{msg.user}}
+                                        <span>{{msg.created | timesince}} </span>
+                                    </p>
+                                </div>
+
+                                <span class="icon close"></span>
+                            </a>
+                        </div>
+                        <div class="activities__box-content">
+                            <p>replied to post "<span>{{msg.room}}</span>"</p>
+                        
+                            <div class="activities__comment">
+                                <p>{{msg}}</p>
+                                {% if request.user == msg.user %}
+                                    <button class='btn btn--pill btn--del' command="show-modal" commandfor="my-dialog1">delete msg</button>
+
+                                        <dialog id="my-dialog1" class="activities__dialog">
+                                            <p>Do you want to delete "<i>{{msg}}</i>"</p>
+                                            <p> 
+                                                <span><a class="btn btn--pill btn--del" href="{% url 'rooms:delete-msg' msg.id %}">Yes</a></span> &emsp;&emsp; 
+                                                <span><button class="btn  btn--pill-sm"  commandfor="my-dialog1" command="close">No</button></span></p>
+                                        </dialog>
+
+
+                                {% endif %}
+                            </div>
+                        </div>
+
+                    </div>
+                {% endfor %}
+                </div> <!-- end card -->
+
+            </div> 

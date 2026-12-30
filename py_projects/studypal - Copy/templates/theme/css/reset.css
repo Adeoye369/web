@@ -1,0 +1,63 @@
+* {
+    font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-rendering: optimizeLegibility;
+    /* color: inherit; */
+    font-size: inherit;
+}
+
+/* Intuitive box-sizing model */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* Remove default margins (except on native dialogs) */
+*:not(dialog) {
+  margin: 0;
+}
+
+/* Set accessible core body defaults */
+body {
+    min-height: 100vh;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* 4. Make media responsive by default */
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* 5. Inherit fonts for form controls */
+input, button, textarea, select {
+  font: inherit;
+}
+
+/* 6. Improve text wrapping and prevent overflows */
+p, h1, h2, h3, h4, h5, h6 {
+  overflow-wrap: break-word;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+/* 7. Remove list styles only when using an explicit list role */
+ul[role='list'], ol[role='list'] {
+  list-style: none;
+  padding: 0;
+}
+
+/*  To clear the default browser styling (blue/purple color and underline) */
+a {
+  text-decoration: none;
+  color: inherit;
+}

@@ -2,13 +2,24 @@
 
 {% block title %}Delete | Room {%endblock%}
 {%block content %}
-    <form action="" method="POST">
-        {% csrf_token %}
-        <h2>Are you sure you want to delete Room : 
-            <span style="color: orange; font-weight: bold">'{{room.name|slice:":20"}}...'</span> ?
-        </h2>
-        <button type="submit"> Yes </button> &emsp; 
-        <button> <a href="{{request.META.HTTP_REFERER|default:'/'}}"> NO </a></button>
-    </form>
+
+    <main class="delete-room">
+        <div class="container">
+
+            <div class="card card__content ">
+                <form action="" method="POST">
+                    {% csrf_token %}
+                    <h2>
+                        Are you sure you want to delete Room : 
+                        <span style="color: orange; font-weight: bold">'{{room.name|slice:":20"}}...'</span> ?
+                    </h2>
+                    
+                    <button class='btn btn--pill btn--del' type="submit"> Yes </button> &emsp; 
+                    <button class='btn btn--pill-sm'>  <a href="{{request.META.HTTP_REFERER|default:'/'}}"> NO </a></button>
+                </form>
+
+            </div>
+        </div>
+    </main>
     
 {%endblock%}

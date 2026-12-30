@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/style.css">
+    <title>Some Template</title>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <a href="/" class="header__logo">
+                <img src="assets/logo.png" alt="logo" />
+                <h1>Studypal</h1>
+            </a>
+
+            <form action="" method="get" class="header__search">
+                <label>
+                    <span class="icon search"></span>
+                    <input type="text" placeholder="Search for a room">
+                </label>
+            </form>
+
+            <nav class="header__menu">
+                    <div class="header__user">
+                        <a href="profile.html">
+                            <div class="avatar avatar--medium active">
+                                <img src="https://randomuser.me/api/portraits/men/10.jpg" />
+                            </div>
+                            <p>John Doe <span>@john_doe</span></p>
+                        </a>
+                        <button class="dropdown-button">
+                            <span class="icon chevron-down"></span>
+                        </button>
+    
+                        <div class="dropdown-menu">
+                            <a href="settings.html" class="dropdown-item">
+                                <img src="assets/tools.svg" alt="tools">
+                                <span> Settings </span>
+                            </a>
+                            <a href="login.html" class="dropdown-item">
+                                <img src="assets/sign-out.svg" alt="sign-out">
+                                <span>Logout</span>
+                            </a>
+                        </div>
+                    </div>
+            </nav>
+        </div> <!-- End container-->
+    </header> <!-- End Header-->
+    <main class="main main--index">
+        <div class="container">
+            <div class="topics">
+                <div class="topic__header">
+                    <h2>Browse Topics</h2>
+                </div>
+                <ul class="topic__list">
+                    <li>
+                        <a href="#" class="active">All <span>123</span></a></li>
+                    <li><a href="#">C++ <span>111</span></a></li>
+                    <li><a href="#">Dart <span>420</span></a></li>
+                    <li><a href="#">Rust <span>223</span></a></li>
+                </ul>
+                <a href="#" class="btn btn--link">
+                    More 
+                    <span class="icon chevron-down"></span>
+                </a> 
+            </div><!-- Topic end -->
+
+            <div class="room-list">
+
+                <div class="profile">
+                    <div class="profile__avatar">
+                        <div class="avatar avatar--large active">
+                        <img src="https://randomuser.me/api/portraits/men/11.jpg">
+                        </div>
+                    </div>
+                    <div class="profile__info">
+                        <h3>Dennis Kardasian Ivy</h3>
+                        <p>@dennis_ivy</p>
+
+                        <a href="edit-user.html" class="btn btn--main btn--pill">Edit Profile</a>
+                    </div>
+                    <div class="profile__about">
+                        <h3>About</h3>
+                        <p>
+                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Consequuntur illo tenetur
+                        facilis sunt nemo debitis quisquam hic atque aut? Ducimus alias placeat optio
+                        accusamus repudiandae quis ab ex exercitationem rem?
+                        </p>
+
+                        <h3>Study Room Hosted by <span>@dennis_ivy</span></h3>
+                    </div>
+                </div>
+
+                <!-- ### REPEAT -->
+                <div class="room card">
+                    <div class="room__user">
+                            <a href="#">
+                                <div class="avatar avatar--small">
+                                    <img  src="https://randomuser.me/api/portraits/men/10.jpg" alt="#">
+                                </div>
+                                <p> @someUser_vy</p>
+                            </a>
+                            <span>5 days ago </span>
+                    </div>
+                    <a href="#"  class="room__title">
+                        <h2> 1000 Days of program </h2>
+                    </a> 
+                    <p class="room__content">
+                        Lorem ipsum dolor sit amet, consectetur adipisicing elit. 
+                        Pariatur ducimus harum dolorem, obcaecati mollitia omnis
+                         quasi aut
+                    </p>
+                    <div class="room__info">
+                   
+                            <p>
+                                <span class="icon multi-user"></span>
+                                4.5k Joined
+                            </p>
+                            <span>CSharp</span>
+                       
+                    </div>
+                </div>       <!-- End room -->
+
+                <!-- ### REPEAT END -->
+
+            </div> <!-- End room-list -->
+
+            <div class="activities card">
+                    <div class="card__header">
+                        <h3>Recent Activities</h3>
+                    </div>
+                    <!-- ### REPEAT -->
+                    <div class="card__content card--border">
+                        <div class="activities__user">
+                            <a  href="#">
+                                <div>
+                                    <div class="avatar avatar--small">
+                                    <img  src="https://randomuser.me/api/portraits/men/10.jpg" alt="#">
+                                    </div>
+                                    <p> @someUser_vy
+                                        <span>5 days ago </span>
+                                    </p>
+                                </div>
+
+                                <span class="icon close"></span>
+                            </a>
+                        </div>
+                        <div class="activities__box-content">
+                            <p>replied to post "<span>100 Days of Program</span>"</p>
+                        
+                            <div class="activities__comment">
+                                <p>
+                                    I’ll have to try this sometime. 
+                                    Really like this idea...
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+                    <!-- ### REPEAT -->
+
+                </div> <!-- end card -->
+
+            </div> <!-- End activities-->
+        </div><!-- End container-->
+    </main><!-- End Main-->
+
+
+</body>
+</html>

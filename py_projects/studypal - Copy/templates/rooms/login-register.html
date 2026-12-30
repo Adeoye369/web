@@ -1,0 +1,126 @@
+{% extends 'base.html'%}
+{% block title %} {{page}} | Room {% endblock %}
+    
+{% block content %}
+
+{% if page == 'login' %}
+
+
+        <main class="signin">
+        <div class="container">
+
+
+            <div class="signin__box card">
+                    <div class="card__header">
+                        <div class="card__header-center">
+                            <h3>Login </h3>
+                        </div>
+                    </div>
+
+
+                    <div class="card__content ">
+                        <div class="signin__label">
+                            <h3>find the right discussing partner!</h3>
+                        </div>
+                        <form class="form" action="#" method="post">
+                            {% csrf_token %}
+                            <div class="form__group">
+                                <label for="username">Username </label>
+                                <input id="username" name="username" type="text" placeholder="e.g markJvj25" />
+                            </div>
+
+                            <div class="form__group">
+                                <label for="password">Password </label>
+                                <input id="password" type="password" name="password" placeholder= "***********" />
+                            </div>
+
+                            <div class="form__group btn--center">
+                                    <button class="btn btn--main">
+                                        <span class="icon lock"></span>
+                                        Login
+                                     </button>
+                            </div>
+                        </form>
+                        <div class="auth__action">
+                            <p>Haven't signed up yet? </p>
+                            <a href="{% url 'rooms:register'%}"> Sign Up </a>
+
+                        </div>
+                        <div class="auth__div">
+                            <hr>
+                            <span>or</span>
+                        </div>
+
+                        <div class="auth__other">
+                            <div class="btn--center">
+                                <button class="btn btn--zoho">
+                                    Signin with Zoho
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+            
+
+                </div> <!-- end card -->
+
+            </div> <!-- End activities-->
+        </div><!-- End container-->
+    </main><!-- End Main-->
+
+    {% elif page == 'register' %}
+
+      <main class="signin">
+        <div class="container">
+
+
+            <div class="signin__box card">
+                    <div class="card__header">
+                        <div class="card__header-center">
+                            <h3> Register </h3>
+                        </div>
+                    </div>
+
+
+                    <div class="card__content ">
+                        <div class="signin__label">
+                            <h3>find the right discussing partner!</h3>
+                        </div>
+                        <form class="form" action="#" method="post">
+                            {% csrf_token %}
+
+                            {% for field in form %}
+                                <div class="form__group">
+                                    <label for="{{field.label}}">{{field.label}} </label>
+                                    {{field}}
+                                </div>
+                            {% endfor %}
+
+
+
+                            <div class="form__group btn--center">
+                                    <button class="btn btn--main" type="submit">
+                                        <span class="icon lock"></span>
+                                        Register
+                                     </button>
+                            </div>
+                        </form>
+                        <div class="auth__action">
+                            <p>Already signed up? </p>
+                            <a href="{% url 'rooms:login'%}"> Login here </a>
+                        </div>
+                        <div class="auth__div">
+                            <hr>
+                            <span>or</span>
+                        </div>
+
+                    </div>
+            
+
+                </div> <!-- end card -->
+
+            </div> <!-- End activities-->
+        </div><!-- End container-->
+    </main><!-- End Main-->
+{% endif %}
+
+{% endblock %}
